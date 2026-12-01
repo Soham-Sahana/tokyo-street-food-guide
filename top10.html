@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#131313" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "tertiary": "#c7c6c6", "on-background": "#e5e2e1", "surface-container-low": "#1c1b1b", "tertiary-fixed": "#e3e2e2", "on-surface": "#e5e2e1", "on-primary-container": "#757575", "on-secondary-container": "#b4b5b5", "surface": "#131313", "on-primary-fixed": "#1b1b1b", "on-tertiary-fixed": "#1b1c1c", "surface-container-high": "#2a2a2a", "secondary-fixed": "#e2e2e2", "primary-container": "#000000", "secondary-fixed-dim": "#c6c6c7", "on-error": "#690005", "surface-container": "#201f1f", "primary": "#c6c6c6", "primary-fixed": "#e2e2e2", "secondary-container": "#454747", "inverse-surface": "#e5e2e1", "outline-variant": "#4c4546", "on-error-container": "#ffdad6", "outline": "#988e90", "inverse-primary": "#5e5e5e", "background": "#131313", "surface-bright": "#393939", "on-primary-fixed-variant": "#474747", "surface-variant": "#353534", "on-secondary-fixed-variant": "#454747", "error": "#ffb4ab", "on-secondary": "#2f3131", "tertiary-container": "#000000", "on-tertiary": "#303031", "on-tertiary-container": "#757575", "surface-tint": "#c6c6c6", "surface-container-lowest": "#0e0e0e", "primary-fixed-dim": "#c6c6c6", "error-container": "#93000a", "on-primary": "#303030", "surface-dim": "#131313", "surface-container-highest": "#353534", "tertiary-fixed-dim": "#c7c6c6", "secondary": "#c6c6c7", "on-surface-variant": "#cfc4c5", "on-secondary-fixed": "#1a1c1c", "on-tertiary-fixed-variant": "#464747", "inverse-on-surface": "#313030" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-xl": "2.5rem", "gutter-desktop": "1.5rem", "space-lg": "1.5rem", "margin": "1rem", "gutter": "1rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "space-md": "1rem", "margin-desktop": "2rem" }, "fontFamily": { "label-sm": ["Space Mono"], "body-sm": ["Space Mono"], "headline-md": ["Anton"], "label-lg": ["Space Mono"], "headline-lg": ["Anton"], "label-md": ["Space Mono"], "title-md": ["Space Mono"], "headline-sm": ["Anton"], "headline-lg-mobile": ["Anton"], "display-xl": ["Anton"], "display-xl-mobile": ["Anton"], "body-md": ["Space Mono"], "body-lg": ["Space Mono"] }, "fontSize": { "label-sm": ["9px", { "lineHeight": "12px", "letterSpacing": "0.1em", "fontWeight": "700" }], "body-sm": ["11px", { "lineHeight": "16px", "fontWeight": "400" }], "headline-md": ["28px", { "lineHeight": "32px", "letterSpacing": "0.01em", "fontWeight": "400" }], "label-lg": ["13px", { "lineHeight": "16px", "letterSpacing": "0.06em", "fontWeight": "700" }], "headline-lg": ["40px", { "lineHeight": "44px", "letterSpacing": "0.02em", "fontWeight": "400" }], "label-md": ["11px", { "lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "700" }], "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0.02em", "fontWeight": "700" }], "headline-sm": ["22px", { "lineHeight": "26px", "letterSpacing": "0.01em", "fontWeight": "400" }], "headline-lg-mobile": ["32px", { "lineHeight": "36px", "letterSpacing": "0.02em", "fontWeight": "400" }], "display-xl": ["64px", { "lineHeight": "64px", "letterSpacing": "0.02em", "fontWeight": "400" }], "display-xl-mobile": ["48px", { "lineHeight": "48px", "letterSpacing": "0.02em", "fontWeight": "400" }], "body-md": ["13px", { "lineHeight": "20px", "fontWeight": "400" }], "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "400" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  <script src="./stalls.js"></script>
+</head><body class="bg-surface text-on-surface font-body-md text-body-md min-h-screen flex flex-col antialiased selection:bg-inverse-surface selection:text-inverse-on-surface"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.5)]"><div class="h-20 px-gutter flex flex-col justify-center gap-space-xs"><div class="flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><span class="font-headline-sm text-headline-sm uppercase tracking-tight text-on-surface truncate">Top 10 Spots</span><span class="font-label-sm text-label-sm uppercase bg-inverse-surface text-inverse-on-surface px-space-xs py-0.5 tracking-wider -rotate-1 shrink-0">TOKYO EDITION</span></div><div class="flex items-center gap-space-sm shrink-0"><button aria-label="Switch City" class="w-11 h-11 flex items-center justify-center bg-surface-container-high text-on-surface active:translate-x-0.5 active:translate-y-0.5 transition-transform"><span class="material-symbols-outlined text-[20px]">tune</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div><div class="flex items-center gap-space-sm overflow-x-auto no-scrollbar py-0.5"><button class="h-6 px-space-sm bg-surface-bright text-on-surface font-label-sm text-label-sm uppercase tracking-wider shrink-0 flex items-center gap-1 active:bg-inverse-surface active:text-inverse-on-surface"><span class="material-symbols-outlined text-[13px]">layers</span>ALL ZONES</button><button class="h-6 px-space-sm bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider shrink-0 flex items-center gap-1"><span class="material-symbols-outlined text-[13px]">local_fire_department</span>LATE NIGHT</button><button class="h-6 px-space-sm bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider shrink-0 flex items-center gap-1"><span class="material-symbols-outlined text-[13px]">local_bar</span>IZAKAYA / YATAI</button></div></div></header><main class="flex flex-col relative w-full pt-20 pb-24 bg-surface min-h-screen"><div class="flex flex-col w-full px-margin pb-space-lg select-none">
+<!-- Ticker Sub-Banner -->
+<div class="w-full bg-surface-container-lowest text-on-surface py-2 px-space-sm mb-space-md flex items-center justify-between shadow-[3px_3px_0px_#e5e2e1] overflow-hidden">
+<div class="flex items-center gap-space-xs min-w-0">
+<span class="inline-block w-2 h-2 bg-inverse-surface animate-ping shrink-0"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface truncate">LIVE RADAR: 2AM • ALL 10 STALLS SLINGING</span>
+</div>
+<span class="font-label-sm text-label-sm bg-inverse-surface text-inverse-on-surface px-1.5 py-0.5 tracking-tighter uppercase shrink-0">TOKYO NIGHTS</span>
+</div>
+<!-- Hero Header Typography Section -->
+<div class="w-full mb-space-md">
+<div class="flex items-baseline justify-between gap-space-sm">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile uppercase tracking-tight text-on-surface leading-none">
+        AFTER HOURS<br/>
+<span class="bg-inverse-surface text-inverse-on-surface px-1.5 inline-block -rotate-1 mt-1">THE TOP 10</span>
+</h1>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-headline-md text-headline-md leading-none text-tertiary">#01-10</span>
+<span class="font-label-sm text-label-sm text-outline tracking-wider">INDEXED</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs leading-tight">
+      Curated street stalls, yatai counters, and neon-lit alley fire pits verified open past 01:00 AM.
+    </p>
+</div>
+<!-- Filter Strip -->
+<div class="w-full flex items-center gap-space-xs overflow-x-auto no-scrollbar mb-space-lg py-1">
+<button class="filter-btn h-8 px-space-md bg-inverse-surface text-inverse-on-surface font-label-sm text-label-sm uppercase tracking-wider shrink-0 shadow-[2px_2px_0px_#757575] active:translate-x-0.5 active:translate-y-0.5 transition-transform" data-filter="all">
+      ALL (10)
+    </button>
+<button class="filter-btn h-8 px-space-md bg-surface-container-high text-on-surface font-label-sm text-label-sm uppercase tracking-wider shrink-0 shadow-[2px_2px_0px_#000000] active:translate-x-0.5 active:translate-y-0.5 transition-transform" data-filter="noodles">
+      NOODLES
+    </button>
+<button class="filter-btn h-8 px-space-md bg-surface-container-high text-on-surface font-label-sm text-label-sm uppercase tracking-wider shrink-0 shadow-[2px_2px_0px_#000000] active:translate-x-0.5 active:translate-y-0.5 transition-transform" data-filter="skewers">
+      SKEWERS &amp; GRILL
+    </button>
+<button class="filter-btn h-8 px-space-md bg-surface-container-high text-on-surface font-label-sm text-label-sm uppercase tracking-wider shrink-0 shadow-[2px_2px_0px_#000000] active:translate-x-0.5 active:translate-y-0.5 transition-transform" data-filter="dumplings">
+      DUMPLINGS
+    </button>
+<button class="filter-btn h-8 px-space-md bg-surface-container-high text-on-surface font-label-sm text-label-sm uppercase tracking-wider shrink-0 shadow-[2px_2px_0px_#000000] active:translate-x-0.5 active:translate-y-0.5 transition-transform" data-filter="sweet">
+      SWEET
+    </button>
+</div>
+<!-- Top 10 Feed Container -->
+<div class="flex flex-col gap-space-lg w-full" id="spots-feed">
+<!-- SPOT #01 -->
+<article class="spot-card relative w-full bg-surface-container-lowest text-on-surface shadow-[4px_4px_0px_#e5e2e1] active:translate-x-1 active:translate-y-1 active:shadow-[1px_1px_0px_#e5e2e1] transition-all" data-category="skewers">
+<!-- Media Header with Badge Overlay -->
+<div class="relative w-full h-48 bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover grayscale contrast-125 brightness-90" data-alt="Monochrome contrast photo of a dense Tokyo Omoide Yokocho yakitori stall at midnight, smoke billowing over glowing charcoal binchotan coals, skewers grilling, gritty street scene in black and white neo-brutalist style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxHK3PGQO0D7NoBbQ0zLXe0BXkQ_uYQpeop2WAD-WU43600POdWMF8uDUp50WCaPZBhGG5NShhC9vRPN7-s3cikh81HI33aOnGO8nVghtzSTHm5T1mSRRqBcSLwRIN0-FKpIj882FPsgK4_2rv9MBBEu9BcvxrG-y6MvJvVqCjumTSIsmnBE6xzaknH-lOMTxr76pELPctF2pGrSscQgTAZDLmNj5-yr6kZgdGeagC"/>
+<div class="absolute top-2 left-2 bg-inverse-surface text-inverse-on-surface font-headline-md text-headline-md leading-none px-2 py-0.5 shadow-[2px_2px_0px_#000000]">
+          #01
+        </div>
+<div class="absolute top-2 right-2 bg-surface-container-lowest text-on-surface font-label-sm text-label-sm uppercase px-2 py-1 tracking-wider shadow-[2px_2px_0px_#e5e2e1] -rotate-2">
+          CHARCOAL LEGEND
+        </div>
+<div class="absolute bottom-2 left-2 bg-surface/90 text-on-surface font-label-sm text-label-sm px-1.5 py-0.5 uppercase tracking-wider flex items-center gap-1 backdrop-blur-sm">
+<span class="material-symbols-outlined text-[13px] text-tertiary">location_on</span>
+          OMOIDE YOKOCHO
+        </div>
+</div>
+<div class="p-space-md flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div>
+<h2 class="font-headline-sm text-headline-sm uppercase text-on-surface tracking-tight leading-tight"><a href="detail.html" class="hover:underline flex items-center justify-between">OG SMOKE YAKITORI <span class="text-xs font-normal font-label-sm bg-inverse-surface text-inverse-on-surface px-1.5 py-0.5 ml-2">DOSSIER →</span></a></h2>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-label-sm text-label-sm text-tertiary">TIER: $</span>
+<span class="font-label-sm text-label-sm text-outline">•</span>
+<div class="flex items-center gap-0.5 text-on-surface">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm">4.9 (1.4K)</span>
+</div>
+</div>
+</div>
+<button class="save-btn w-9 h-9 bg-surface-container-high text-on-surface flex items-center justify-center shadow-[2px_2px_0px_#e5e2e1] active:translate-x-0.5 active:translate-y-0.5">
+<span class="material-symbols-outlined text-[20px]">bookmark_border</span>
+</button>
+</div>
+<!-- Highlighted Must Order Section -->
+<div class="w-full bg-surface-container p-space-sm flex flex-col gap-1 shadow-[2px_2px_0px_#454747]">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1 text-tertiary">
+<span class="material-symbols-outlined text-[15px]">local_fire_department</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-bold">MUST ORDER</span>
+</div>
+<span class="bg-inverse-surface text-inverse-on-surface font-label-sm text-label-sm px-1.5 py-0.2 tracking-wider">$3.50</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-tight font-medium">
+            Tare Glazed Chicken Thigh Skewer with Scallion &amp; Crispy Salt-Sprinkled Skin
+          </p>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm text-tertiary tracking-wide uppercase">OPEN TIL 04:30 AM</span>
+<button class="flex items-center gap-1 font-label-sm text-label-sm uppercase bg-inverse-surface text-inverse-on-surface px-space-sm py-1.5 shadow-[2px_2px_0px_#757575] active:translate-x-0.5 active:translate-y-0.5">
+            STALL DETAILS <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</article>
+<!-- SPOT #02 -->
+<article class="spot-card relative w-full bg-surface-container-lowest text-on-surface shadow-[4px_4px_0px_#e5e2e1] active:translate-x-1 active:translate-y-1 active:shadow-[1px_1px_0px_#e5e2e1] transition-all" data-category="dumplings">
+<div class="relative w-full h-48 bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover grayscale contrast-125 brightness-90" data-alt="High contrast black and white close up of crispy winged gyoza dumplings sizzling in a shallow cast iron pan on an alleyway street cart, golden-laced starch skirt with chili crunch droplets, stark neo-brutalist lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIqmH5gsFgYFcsszNkuznRrIzLNthHiwnqS-O8LHjpG7mtPDb-aPsizNLBTPyGdmF6aVvsqz9ppFWZ97Ba2GEN68IlCOIFvNUTqPIBfq0YxcemrsLS1fagiJFUa6AuJoh6EeXFFyxfyxToEo2Dn_t4xj-Jy5Wi5BpoOUnd8YvWczHx84U7VgO4NhpdHLtrzV5qdutV6rMrR_YhlrV0I-WOZEJc0SkyA04wvpBaW6aM"/>
+<div class="absolute top-2 left-2 bg-inverse-surface text-inverse-on-surface font-headline-md text-headline-md leading-none px-2 py-0.5 shadow-[2px_2px_0px_#000000]">
+          #02
+        </div>
+<div class="absolute top-2 right-2 bg-surface-container-lowest text-on-surface font-label-sm text-label-sm uppercase px-2 py-1 tracking-wider shadow-[2px_2px_0px_#e5e2e1] rotate-1">
+          CRISP WING GYOZA
+        </div>
+<div class="absolute bottom-2 left-2 bg-surface/90 text-on-surface font-label-sm text-label-sm px-1.5 py-0.5 uppercase tracking-wider flex items-center gap-1 backdrop-blur-sm">
+<span class="material-symbols-outlined text-[13px] text-tertiary">location_on</span>
+          SHINJUKU ALLEYS
+        </div>
+</div>
+<div class="p-space-md flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div>
+<h2 class="font-headline-sm text-headline-sm uppercase text-on-surface tracking-tight leading-tight">GOLDEN FLAME GYOZA</h2>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-label-sm text-label-sm text-tertiary">TIER: $</span>
+<span class="font-label-sm text-label-sm text-outline">•</span>
+<div class="flex items-center gap-0.5 text-on-surface">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm">4.8 (890)</span>
+</div>
+</div>
+</div>
+<button class="save-btn w-9 h-9 bg-surface-container-high text-on-surface flex items-center justify-center shadow-[2px_2px_0px_#e5e2e1] active:translate-x-0.5 active:translate-y-0.5">
+<span class="material-symbols-outlined text-[20px]">bookmark_border</span>
+</button>
+</div>
+<div class="w-full bg-surface-container p-space-sm flex flex-col gap-1 shadow-[2px_2px_0px_#454747]">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1 text-tertiary">
+<span class="material-symbols-outlined text-[15px]">restaurant</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-bold">MUST ORDER</span>
+</div>
+<span class="bg-inverse-surface text-inverse-on-surface font-label-sm text-label-sm px-1.5 py-0.2 tracking-wider">$6.00</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-tight font-medium">
+            Pan-Fried Pork &amp; Chive Dumplings with Chili Crisp Skirt (8-Piece Plate)
+          </p>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm text-tertiary tracking-wide uppercase">OPEN TIL 03:00 AM</span>
+<button class="flex items-center gap-1 font-label-sm text-label-sm uppercase bg-inverse-surface text-inverse-on-surface px-space-sm py-1.5 shadow-[2px_2px_0px_#757575] active:translate-x-0.5 active:translate-y-0.5">
+            STALL DETAILS <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</article>
+<!-- SPOT #03 -->
+<article class="spot-card relative w-full bg-surface-container-lowest text-on-surface shadow-[4px_4px_0px_#e5e2e1] active:translate-x-1 active:translate-y-1 active:shadow-[1px_1px_0px_#e5e2e1] transition-all" data-category="sweet">
+<div class="relative w-full h-48 bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover grayscale contrast-125 brightness-90" data-alt="Monochrome street shot of a steaming fish-shaped taiyaki waffle broken in half revealing thick molten dark black sesame filling and melted butter, night market vapor, stark hard contrast aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYn8XxX7-I7XJQle9G9vK_8BOa5n4bkKTCUPspIYZa3cu2KJjiGoSYt_dhcfOmK4dFczLcdj6g3fmDm5IUwdUde7DtRawNG4nRyiHk4Dpow3zN1X1vpBo0bLD_EnggSWiyeveiFrSjbX8CRZVfh0dhOy1TKPai-iquZf3qOlab0D5T1ECQ5l0HRxNGc9hUjpr8wjA7602bW69jFQIpnxD76g3aKjUtae1AGY4DGlDr"/>
+<div class="absolute top-2 left-2 bg-inverse-surface text-inverse-on-surface font-headline-md text-headline-md leading-none px-2 py-0.5 shadow-[2px_2px_0px_#000000]">
+          #03
+        </div>
+<div class="absolute top-2 right-2 bg-surface-container-lowest text-on-surface font-label-sm text-label-sm uppercase px-2 py-1 tracking-wider shadow-[2px_2px_0px_#e5e2e1] -rotate-1">
+          LATE NIGHT SWEET
+        </div>
+<div class="absolute bottom-2 left-2 bg-surface/90 text-on-surface font-label-sm text-label-sm px-1.5 py-0.5 uppercase tracking-wider flex items-center gap-1 backdrop-blur-sm">
+<span class="material-symbols-outlined text-[13px] text-tertiary">location_on</span>
+          ASAKUSA
+        </div>
+</div>
+<div class="p-space-md flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div>
+<h2 class="font-headline-sm text-headline-sm uppercase text-on-surface tracking-tight leading-tight">MIDNIGHT TAIYAKI LAB</h2>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-label-sm text-label-sm text-tertiary">TIER: $</span>
+<span class="font-label-sm text-label-sm text-outline">•</span>
+<div class="flex items-center gap-0.5 text-on-surface">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm">4.7 (620)</span>
+</div>
+</div>
+</div>
+<button class="save-btn w-9 h-9 bg-surface-container-high text-on-surface flex items-center justify-center shadow-[2px_2px_0px_#e5e2e1] active:translate-x-0.5 active:translate-y-0.5">
+<span class="material-symbols-outlined text-[20px]">bookmark_border</span>
+</button>
+</div>
+<div class="w-full bg-surface-container p-space-sm flex flex-col gap-1 shadow-[2px_2px_0px_#454747]">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1 text-tertiary">
+<span class="material-symbols-outlined text-[15px]">cookie</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-bold">MUST ORDER</span>
+</div>
+<span class="bg-inverse-surface text-inverse-on-surface font-label-sm text-label-sm px-1.5 py-0.2 tracking-wider">$4.00</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-tight font-medium">
+            Molten Black Sesame &amp; Salted Butter Fish Waffle with Crunchy Crust
+          </p>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm text-tertiary tracking-wide uppercase">OPEN TIL 02:00 AM</span>
+<button class="flex items-center gap-1 font-label-sm text-label-sm uppercase bg-inverse-surface text-inverse-on-surface px-space-sm py-1.5 shadow-[2px_2px_0px_#757575] active:translate-x-0.5 active:translate-y-0.5">
+            STALL DETAILS <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</article>
+<!-- SPOT #04 -->
+<article class="spot-card relative w-full bg-surface-container-lowest text-on-surface shadow-[4px_4px_0px_#e5e2e1] active:translate-x-1 active:translate-y-1 active:shadow-[1px_1px_0px_#e5e2e1] transition-all" data-category="noodles">
+<div class="relative w-full h-48 bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover grayscale contrast-125 brightness-90" data-alt="Dark moody monochrome photo of thick cold ramen dipping noodles piled high beside an intensely viscous dark pork bone bonito broth with half-submerged marinated egg and chashu cut, dramatic top-down neo-brutalist photo." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtSizlQh3qG7PUZY3OZ9Uo4FvKwb6-YAn1VxcJu9_UwqX-4DNJYYee7FLUG2CNMiFQpd3kxypzIAtIPTtpi4C4Qk-EDmacs48IXfMUe2fb1zJqSP7MblInQ5jo881Wuy55wNpqH6lAPn4pcDGBX_xaT8cZquh-SblbVu312mb3SXRgYq3W4T5hiAuA2BxlvGq04v2RJ0pPvIC0AC4bPZAl59l2Qf8pEwob_QWBEaLU"/>
+<div class="absolute top-2 left-2 bg-inverse-surface text-inverse-on-surface font-headline-md text-headline-md leading-none px-2 py-0.5 shadow-[2px_2px_0px_#000000]">
+          #04
+        </div>
+<div class="absolute top-2 right-2 bg-surface-container-lowest text-on-surface font-label-sm text-label-sm uppercase px-2 py-1 tracking-wider shadow-[2px_2px_0px_#e5e2e1] rotate-2">
+          THICK BROTH KING
+        </div>
+<div class="absolute bottom-2 left-2 bg-surface/90 text-on-surface font-label-sm text-label-sm px-1.5 py-0.5 uppercase tracking-wider flex items-center gap-1 backdrop-blur-sm">
+<span class="material-symbols-outlined text-[13px] text-tertiary">location_on</span>
+          IKEBUKURO
+        </div>
+</div>
+<div class="p-space-md flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div>
+<h2 class="font-headline-sm text-headline-sm uppercase text-on-surface tracking-tight leading-tight">DRAGON BREATH TSUKEMEN</h2>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-label-sm text-label-sm text-tertiary">TIER: $$</span>
+<span class="font-label-sm text-label-sm text-outline">•</span>
+<div class="flex items-center gap-0.5 text-on-surface">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm">4.9 (2.1K)</span>
+</div>
+</div>
+</div>
+<button class="save-btn w-9 h-9 bg-surface-container-high text-on-surface flex items-center justify-center shadow-[2px_2px_0px_#e5e2e1] active:translate-x-0.5 active:translate-y-0.5">
+<span class="material-symbols-outlined text-[20px]">bookmark_border</span>
+</button>
+</div>
+<div class="w-full bg-surface-container p-space-sm flex flex-col gap-1 shadow-[2px_2px_0px_#454747]">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1 text-tertiary">
+<span class="material-symbols-outlined text-[15px]">ramen_dining</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-bold">MUST ORDER</span>
+</div>
+<span class="bg-inverse-surface text-inverse-on-surface font-label-sm text-label-sm px-1.5 py-0.2 tracking-wider">$9.50</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-tight font-medium">
+            Triple-Concentrated Pork Bone &amp; Bonito Dipping Noodles with Jammy Soft Egg
+          </p>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm text-tertiary tracking-wide uppercase">OPEN TIL 05:00 AM</span>
+<button class="flex items-center gap-1 font-label-sm text-label-sm uppercase bg-inverse-surface text-inverse-on-surface px-space-sm py-1.5 shadow-[2px_2px_0px_#757575] active:translate-x-0.5 active:translate-y-0.5">
+            STALL DETAILS <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</article>
+<!-- SPOT #05 -->
+<article class="spot-card relative w-full bg-surface-container-lowest text-on-surface shadow-[4px_4px_0px_#e5e2e1] active:translate-x-1 active:translate-y-1 active:shadow-[1px_1px_0px_#e5e2e1] transition-all" data-category="dumplings">
+<div class="relative w-full h-48 bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover grayscale contrast-125 brightness-90" data-alt="Monochrome documentary photography of street food cook turning piping hot round takoyaki balls with dual steel picks in heavy dimpled iron griddle, thin katsuobushi flakes shivering in steam." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDv4-X1Ogx_XPpwPYHlyAbIXdao43mWpwkxcoFbHlHHQpUKd1Ew7xoALu0X3i7njTYraE8PRL4mjd5Pwo-6jYPJ9HnbAHBtWRL_zeuH-pnezLKRY3yCjLtlZFBbnoI4MVaLRMgfojXfRlcznAHjpBUvpltXQefKA3nPWjgxEBwIZrUyjW20zShczcSQ7wz8Qd-opQHeA7MgsrdWaomiemrrbBpKEYRRcqRNRCCX7ves"/>
+<div class="absolute top-2 left-2 bg-inverse-surface text-inverse-on-surface font-headline-md text-headline-md leading-none px-2 py-0.5 shadow-[2px_2px_0px_#000000]">
+          #05
+        </div>
+<div class="absolute top-2 right-2 bg-surface-container-lowest text-on-surface font-label-sm text-label-sm uppercase px-2 py-1 tracking-wider shadow-[2px_2px_0px_#e5e2e1] -rotate-1">
+          MOLTEN CENTER
+        </div>
+<div class="absolute bottom-2 left-2 bg-surface/90 text-on-surface font-label-sm text-label-sm px-1.5 py-0.5 uppercase tracking-wider flex items-center gap-1 backdrop-blur-sm">
+<span class="material-symbols-outlined text-[13px] text-tertiary">location_on</span>
+          SHIBUYA STATION
+        </div>
+</div>
+<div class="p-space-md flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div>
+<h2 class="font-headline-sm text-headline-sm uppercase text-on-surface tracking-tight leading-tight">OCTO CRUSH TAKOYAKI</h2>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-label-sm text-label-sm text-tertiary">TIER: $</span>
+<span class="font-label-sm text-label-sm text-outline">•</span>
+<div class="flex items-center gap-0.5 text-on-surface">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm">4.8 (1.8K)</span>
+</div>
+</div>
+</div>
+<button class="save-btn w-9 h-9 bg-surface-container-high text-on-surface flex items-center justify-center shadow-[2px_2px_0px_#e5e2e1] active:translate-x-0.5 active:translate-y-0.5">
+<span class="material-symbols-outlined text-[20px]">bookmark_border</span>
+</button>
+</div>
+<div class="w-full bg-surface-container p-space-sm flex flex-col gap-1 shadow-[2px_2px_0px_#454747]">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1 text-tertiary">
+<span class="material-symbols-outlined text-[15px]">fastfood</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-bold">MUST ORDER</span>
+</div>
+<span class="bg-inverse-surface text-inverse-on-surface font-label-sm text-label-sm px-1.5 py-0.2 tracking-wider">$5.00</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-tight font-medium">
+            Jumbo Dashi Batter Octopus Balls with Kewpie &amp; Dancing Bonito Flakes (6pc)
+          </p>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm text-tertiary tracking-wide uppercase">OPEN TIL 03:30 AM</span>
+<button class="flex items-center gap-1 font-label-sm text-label-sm uppercase bg-inverse-surface text-inverse-on-surface px-space-sm py-1.5 shadow-[2px_2px_0px_#757575] active:translate-x-0.5 active:translate-y-0.5">
+            STALL DETAILS <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</article>
+<!-- SPOT #06 -->
+<article class="spot-card relative w-full bg-surface-container-lowest text-on-surface shadow-[4px_4px_0px_#e5e2e1] active:translate-x-1 active:translate-y-1 active:shadow-[1px_1px_0px_#e5e2e1] transition-all" data-category="dumplings">
+<div class="relative w-full h-48 bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover grayscale contrast-125 brightness-90" data-alt="Monochrome high-contrast close-up shot of fluffy white steamed open lotus leaf bao buns stuffed with thick braised pork belly, preserved mustard greens, and crushed peanuts under an urban night underpass." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtIp8Faq05yUyrEc1msYZK1YgodXe-FdFkr3EY9zW-WVg1phFB5hf4USUNflMHbUGzLF9Rx9Xsx3hH59ytMp0tvtGeFFecuYt2eQbOsRrmgsVfBxrg49bWvzEsSmQkEwrJvWN4L4Eo4YttQpB-EjanDWLikrBVzAeYooNgepmz8wbN_4RJ3fAlFJxfH81SliVjoVgBp30tropUX3jo8Cd9VMzjEFg_ytqm_oDxM4DC"/>
+<div class="absolute top-2 left-2 bg-inverse-surface text-inverse-on-surface font-headline-md text-headline-md leading-none px-2 py-0.5 shadow-[2px_2px_0px_#000000]">
+          #06
+        </div>
+<div class="absolute top-2 right-2 bg-surface-container-lowest text-on-surface font-label-sm text-label-sm uppercase px-2 py-1 tracking-wider shadow-[2px_2px_0px_#e5e2e1] rotate-1">
+          MIDNIGHT STEAMER
+        </div>
+<div class="absolute bottom-2 left-2 bg-surface/90 text-on-surface font-label-sm text-label-sm px-1.5 py-0.5 uppercase tracking-wider flex items-center gap-1 backdrop-blur-sm">
+<span class="material-symbols-outlined text-[13px] text-tertiary">location_on</span>
+          ROPPONGI UNDERPASS
+        </div>
+</div>
+<div class="p-space-md flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div>
+<h2 class="font-headline-sm text-headline-sm uppercase text-on-surface tracking-tight leading-tight">CRACKLE BELLY BAO</h2>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-label-sm text-label-sm text-tertiary">TIER: $</span>
+<span class="font-label-sm text-label-sm text-outline">•</span>
+<div class="flex items-center gap-0.5 text-on-surface">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm">4.7 (750)</span>
+</div>
+</div>
+</div>
+<button class="save-btn w-9 h-9 bg-surface-container-high text-on-surface flex items-center justify-center shadow-[2px_2px_0px_#e5e2e1] active:translate-x-0.5 active:translate-y-0.5">
+<span class="material-symbols-outlined text-[20px]">bookmark_border</span>
+</button>
+</div>
+<div class="w-full bg-surface-container p-space-sm flex flex-col gap-1 shadow-[2px_2px_0px_#454747]">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1 text-tertiary">
+<span class="material-symbols-outlined text-[15px]">dinner_dining</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-bold">MUST ORDER</span>
+</div>
+<span class="bg-inverse-surface text-inverse-on-surface font-label-sm text-label-sm px-1.5 py-0.2 tracking-wider">$5.50</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-tight font-medium">
+            12-Hour Braised Pork Belly Bao with Mustard Greens &amp; Crushed Peanuts
+          </p>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm text-tertiary tracking-wide uppercase">OPEN TIL 04:00 AM</span>
+<button class="flex items-center gap-1 font-label-sm text-label-sm uppercase bg-inverse-surface text-inverse-on-surface px-space-sm py-1.5 shadow-[2px_2px_0px_#757575] active:translate-x-0.5 active:translate-y-0.5">
+            STALL DETAILS <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</article>
+<!-- SPOT #07 -->
+<article class="spot-card relative w-full bg-surface-container-lowest text-on-surface shadow-[4px_4px_0px_#e5e2e1] active:translate-x-1 active:translate-y-1 active:shadow-[1px_1px_0px_#e5e2e1] transition-all" data-category="skewers">
+<div class="relative w-full h-48 bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover grayscale contrast-125 brightness-90" data-alt="Black and white sharp food photo of a freshly fried oval panko-crusted kare-pan doughnut broken open, rich spiced beef curry filling and molten stretchy cheese pull glistening under a bare street bulb." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIYRAJY2mcIaLsc0HmzLWMZTOqNW_nkSruLPmOf2V69IoY4Qbu1F79FmwAHcpw866xSm7Q7c_Cng-GJef0sS7pjnV79V2Xlv92WRRZUEBJ261l5-mcDGg7DnG_Jq1wQ2JLsfV8Ko3wtTASCGoDEUfWiTJk3Y1I54cQKokROpxWaWZZJFEgtJEsg7ujSgFk-uc7AubgMlHLeDH7n3FLZDVTGWejwQaR2SiyeHdMU3ty"/>
+<div class="absolute top-2 left-2 bg-inverse-surface text-inverse-on-surface font-headline-md text-headline-md leading-none px-2 py-0.5 shadow-[2px_2px_0px_#000000]">
+          #07
+        </div>
+<div class="absolute top-2 right-2 bg-surface-container-lowest text-on-surface font-label-sm text-label-sm uppercase px-2 py-1 tracking-wider shadow-[2px_2px_0px_#e5e2e1] -rotate-2">
+          FRESH FRYER
+        </div>
+<div class="absolute bottom-2 left-2 bg-surface/90 text-on-surface font-label-sm text-label-sm px-1.5 py-0.5 uppercase tracking-wider flex items-center gap-1 backdrop-blur-sm">
+<span class="material-symbols-outlined text-[13px] text-tertiary">location_on</span>
+          KOENJI
+        </div>
+</div>
+<div class="p-space-md flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div>
+<h2 class="font-headline-sm text-headline-sm uppercase text-on-surface tracking-tight leading-tight">IRON GRIDDLE KARE-PAN</h2>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-label-sm text-label-sm text-tertiary">TIER: $</span>
+<span class="font-label-sm text-label-sm text-outline">•</span>
+<div class="flex items-center gap-0.5 text-on-surface">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm">4.6 (510)</span>
+</div>
+</div>
+</div>
+<button class="save-btn w-9 h-9 bg-surface-container-high text-on-surface flex items-center justify-center shadow-[2px_2px_0px_#e5e2e1] active:translate-x-0.5 active:translate-y-0.5">
+<span class="material-symbols-outlined text-[20px]">bookmark_border</span>
+</button>
+</div>
+<div class="w-full bg-surface-container p-space-sm flex flex-col gap-1 shadow-[2px_2px_0px_#454747]">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1 text-tertiary">
+<span class="material-symbols-outlined text-[15px]">lunch_dining</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-bold">MUST ORDER</span>
+</div>
+<span class="bg-inverse-surface text-inverse-on-surface font-label-sm text-label-sm px-1.5 py-0.2 tracking-wider">$4.20</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-tight font-medium">
+            Panko-Crusted Spiced Beef Curry Doughnut with Molten Cheese Center
+          </p>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm text-tertiary tracking-wide uppercase">OPEN TIL 02:30 AM</span>
+<button class="flex items-center gap-1 font-label-sm text-label-sm uppercase bg-inverse-surface text-inverse-on-surface px-space-sm py-1.5 shadow-[2px_2px_0px_#757575] active:translate-x-0.5 active:translate-y-0.5">
+            STALL DETAILS <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</article>
+<!-- SPOT #08 -->
+<article class="spot-card relative w-full bg-surface-container-lowest text-on-surface shadow-[4px_4px_0px_#e5e2e1] active:translate-x-1 active:translate-y-1 active:shadow-[1px_1px_0px_#e5e2e1] transition-all" data-category="skewers">
+<div class="relative w-full h-48 bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover grayscale contrast-125 brightness-90" data-alt="Monochrome contrast photo of wooden skewers of panko-fried wagyu beef and lotus root being plunged into a deep metal vat of dark Worcestershire dipping sauce, red paper lantern glow translated into stark whites." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9Ne_J4XSv7ra8tI09xXoC2Ps8GysibMk4R2JVwuyOGsiDyRAS3CEZVBqQHh9y0Me4c7CohscRTPgBacVxyOEge61zDqZHIQz8Eq3tlG4ONf0SYRVRU3dlZyI0T_zh5gAz6YlJzV2YTZD8ZPHQiA274lL0YPXwR-Gc66Gf9hC2R14pY7Z5xEX0Y4Flf-Av9zpqrCDTUlAMvY2xB8kn8uWVaZIzSNw-VGUtXnfUdPIL"/>
+<div class="absolute top-2 left-2 bg-inverse-surface text-inverse-on-surface font-headline-md text-headline-md leading-none px-2 py-0.5 shadow-[2px_2px_0px_#000000]">
+          #08
+        </div>
+<div class="absolute top-2 right-2 bg-surface-container-lowest text-on-surface font-label-sm text-label-sm uppercase px-2 py-1 tracking-wider shadow-[2px_2px_0px_#e5e2e1] rotate-1">
+          CRUNCH MASTER
+        </div>
+<div class="absolute bottom-2 left-2 bg-surface/90 text-on-surface font-label-sm text-label-sm px-1.5 py-0.5 uppercase tracking-wider flex items-center gap-1 backdrop-blur-sm">
+<span class="material-symbols-outlined text-[13px] text-tertiary">location_on</span>
+          SHINBASHI
+        </div>
+</div>
+<div class="p-space-md flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div>
+<h2 class="font-headline-sm text-headline-sm uppercase text-on-surface tracking-tight leading-tight">LANTERN SMOKE KUSHI-KATSU</h2>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-label-sm text-label-sm text-tertiary">TIER: $$</span>
+<span class="font-label-sm text-label-sm text-outline">•</span>
+<div class="flex items-center gap-0.5 text-on-surface">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm">4.8 (980)</span>
+</div>
+</div>
+</div>
+<button class="save-btn w-9 h-9 bg-surface-container-high text-on-surface flex items-center justify-center shadow-[2px_2px_0px_#e5e2e1] active:translate-x-0.5 active:translate-y-0.5">
+<span class="material-symbols-outlined text-[20px]">bookmark_border</span>
+</button>
+</div>
+<div class="w-full bg-surface-container p-space-sm flex flex-col gap-1 shadow-[2px_2px_0px_#454747]">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1 text-tertiary">
+<span class="material-symbols-outlined text-[15px]">outdoor_grill</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-bold">MUST ORDER</span>
+</div>
+<span class="bg-inverse-surface text-inverse-on-surface font-label-sm text-label-sm px-1.5 py-0.2 tracking-wider">$4.00</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-tight font-medium">
+            Skewered Wagyu &amp; Lotus Root Dipped in Tangy Black Vinegar Sauce
+          </p>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm text-tertiary tracking-wide uppercase">OPEN TIL 03:00 AM</span>
+<button class="flex items-center gap-1 font-label-sm text-label-sm uppercase bg-inverse-surface text-inverse-on-surface px-space-sm py-1.5 shadow-[2px_2px_0px_#757575] active:translate-x-0.5 active:translate-y-0.5">
+            STALL DETAILS <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</article>
+<!-- SPOT #09 -->
+<article class="spot-card relative w-full bg-surface-container-lowest text-on-surface shadow-[4px_4px_0px_#e5e2e1] active:translate-x-1 active:translate-y-1 active:shadow-[1px_1px_0px_#e5e2e1] transition-all" data-category="noodles">
+<div class="relative w-full h-48 bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover grayscale contrast-125 brightness-90" data-alt="High contrast black and white photo of dry spicy Sichuan Dandan noodles topped with crispy minced pork bits, sesame paste swirls, scallions and cracked peppercorns in a narrow neon-backlit Tokyo alley." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrlrqGEy0cKQgbbzigKi8sMD91MqbEm8d43rORW_lKkNt4dO-VxCjq3CbtDFZTY4h95Q2hACN1nbDAegQ1YDmcybuhWI4QjnRf7dEgyQRJxfLK9LL0VX5JoIUFsRgZV8YVux9FZm8Qr97O7NKiRWFCMXyLUrnDXtZU0kMucoq76Cbw6cxM4r63LnTX2vv43X1XeTF2KWoO_lOy243xIcPD3cRXaZ170I4PL4P-UmHU"/>
+<div class="absolute top-2 left-2 bg-inverse-surface text-inverse-on-surface font-headline-md text-headline-md leading-none px-2 py-0.5 shadow-[2px_2px_0px_#000000]">
+          #09
+        </div>
+<div class="absolute top-2 right-2 bg-surface-container-lowest text-on-surface font-label-sm text-label-sm uppercase px-2 py-1 tracking-wider shadow-[2px_2px_0px_#e5e2e1] -rotate-1">
+          FERMENTED CHILI
+        </div>
+<div class="absolute bottom-2 left-2 bg-surface/90 text-on-surface font-label-sm text-label-sm px-1.5 py-0.5 uppercase tracking-wider flex items-center gap-1 backdrop-blur-sm">
+<span class="material-symbols-outlined text-[13px] text-tertiary">location_on</span>
+          HARAJUKU BACKSTREET
+        </div>
+</div>
+<div class="p-space-md flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div>
+<h2 class="font-headline-sm text-headline-sm uppercase text-on-surface tracking-tight leading-tight">SHIBUYA NEON KAREN</h2>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-label-sm text-label-sm text-tertiary">TIER: $$</span>
+<span class="font-label-sm text-label-sm text-outline">•</span>
+<div class="flex items-center gap-0.5 text-on-surface">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm">4.9 (1.1K)</span>
+</div>
+</div>
+</div>
+<button class="save-btn w-9 h-9 bg-surface-container-high text-on-surface flex items-center justify-center shadow-[2px_2px_0px_#e5e2e1] active:translate-x-0.5 active:translate-y-0.5">
+<span class="material-symbols-outlined text-[20px]">bookmark_border</span>
+</button>
+</div>
+<div class="w-full bg-surface-container p-space-sm flex flex-col gap-1 shadow-[2px_2px_0px_#454747]">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1 text-tertiary">
+<span class="material-symbols-outlined text-[15px]">local_fire_department</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-bold">MUST ORDER</span>
+</div>
+<span class="bg-inverse-surface text-inverse-on-surface font-label-sm text-label-sm px-1.5 py-0.2 tracking-wider">$8.00</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-tight font-medium">
+            Spicy Dandan Dan Noodles with Crispy Ground Pork &amp; Sichuan Pepper
+          </p>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm text-tertiary tracking-wide uppercase">OPEN TIL 04:00 AM</span>
+<button class="flex items-center gap-1 font-label-sm text-label-sm uppercase bg-inverse-surface text-inverse-on-surface px-space-sm py-1.5 shadow-[2px_2px_0px_#757575] active:translate-x-0.5 active:translate-y-0.5">
+            STALL DETAILS <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</article>
+<!-- SPOT #10 -->
+<article class="spot-card relative w-full bg-surface-container-lowest text-on-surface shadow-[4px_4px_0px_#e5e2e1] active:translate-x-1 active:translate-y-1 active:shadow-[1px_1px_0px_#e5e2e1] transition-all" data-category="sweet">
+<div class="relative w-full h-48 bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover grayscale contrast-125 brightness-90" data-alt="Monochrome neo-brutalist street photo of a swirl of dark dense soft serve matcha ice cream set inside a jet-black charcoal waffle cone, dusted with toasted kinako powder and skewered warabi mochi." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzvURSyYi5ngpeQGZSmiGs6WPI3Zj7EVPB-hfRnzG1MgOMj20kxDI74t3F1Ud5qJAswmj1BZIJb4jKYv2yhsub0l_Am50xvbLvqFDPrelxWP6iIPrez-0eZL0jC8g2n_bKThIhp6Ky4iErXBEDK-cifri58uJfRfQRwAp-KBFa5SRxbthLoIENrOmbT3MTYZ2eTqbp9fXyLZzu9Slc_4IzdvgvuN3J6kLwcO9mrrFa"/>
+<div class="absolute top-2 left-2 bg-inverse-surface text-inverse-on-surface font-headline-md text-headline-md leading-none px-2 py-0.5 shadow-[2px_2px_0px_#000000]">
+          #10
+        </div>
+<div class="absolute top-2 right-2 bg-surface-container-lowest text-on-surface font-label-sm text-label-sm uppercase px-2 py-1 tracking-wider shadow-[2px_2px_0px_#e5e2e1] rotate-2">
+          ARTISAN DESSERT
+        </div>
+<div class="absolute bottom-2 left-2 bg-surface/90 text-on-surface font-label-sm text-label-sm px-1.5 py-0.5 uppercase tracking-wider flex items-center gap-1 backdrop-blur-sm">
+<span class="material-symbols-outlined text-[13px] text-tertiary">location_on</span>
+          GINZA ALLEYWAY
+        </div>
+</div>
+<div class="p-space-md flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div>
+<h2 class="font-headline-sm text-headline-sm uppercase text-on-surface tracking-tight leading-tight">FROZEN MATCHA CRISP</h2>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-label-sm text-label-sm text-tertiary">TIER: $</span>
+<span class="font-label-sm text-label-sm text-outline">•</span>
+<div class="flex items-center gap-0.5 text-on-surface">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm">4.7 (430)</span>
+</div>
+</div>
+</div>
+<button class="save-btn w-9 h-9 bg-surface-container-high text-on-surface flex items-center justify-center shadow-[2px_2px_0px_#e5e2e1] active:translate-x-0.5 active:translate-y-0.5">
+<span class="material-symbols-outlined text-[20px]">bookmark_border</span>
+</button>
+</div>
+<div class="w-full bg-surface-container p-space-sm flex flex-col gap-1 shadow-[2px_2px_0px_#454747]">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1 text-tertiary">
+<span class="material-symbols-outlined text-[15px]">icecream</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-bold">MUST ORDER</span>
+</div>
+<span class="bg-inverse-surface text-inverse-on-surface font-label-sm text-label-sm px-1.5 py-0.2 tracking-wider">$4.80</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-tight font-medium">
+            Uji Matcha Soft Serve in Charcoal Sesame Cone with Warabi Mochi
+          </p>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm text-tertiary tracking-wide uppercase">OPEN TIL 02:00 AM</span>
+<button class="flex items-center gap-1 font-label-sm text-label-sm uppercase bg-inverse-surface text-inverse-on-surface px-space-sm py-1.5 shadow-[2px_2px_0px_#757575] active:translate-x-0.5 active:translate-y-0.5">
+            STALL DETAILS <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</article>
+</div>
+<!-- End of List Monolithic Badge -->
+<div class="w-full py-space-md mt-space-md flex flex-col items-center justify-center text-center bg-surface-container-high text-on-surface shadow-[3px_3px_0px_#000000]">
+<span class="material-symbols-outlined text-[28px] text-tertiary">nightlife</span>
+<span class="font-headline-sm text-headline-sm uppercase mt-1">CURATION COMPLETE</span>
+<span class="font-body-sm text-body-sm text-outline px-space-md mt-0.5">Verified street stalls are audited nightly by Tokyo local night-owls.</span>
+</div>
+</div>
+<script>
+  (function initStreetFoodInteractions() {
+    // Bookmark Toggle Interaction
+    const saveButtons = document.querySelectorAll('.save-btn');
+    saveButtons.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const icon = btn.querySelector('.material-symbols-outlined');
+        if (icon) {
+          const isSaved = icon.textContent.trim() === 'bookmark';
+          icon.textContent = isSaved ? 'bookmark_border' : 'bookmark';
+          if (!isSaved) {
+            btn.classList.add('bg-inverse-surface', 'text-inverse-on-surface');
+            btn.classList.remove('bg-surface-container-high', 'text-on-surface');
+          } else {
+            btn.classList.remove('bg-inverse-surface', 'text-inverse-on-surface');
+            btn.classList.add('bg-surface-container-high', 'text-on-surface');
+          }
+        }
+      });
+    });
+
+    // Category Filter Mechanism
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const spotCards = document.querySelectorAll('.spot-card');
+
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        // Reset all buttons
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-inverse-surface', 'text-inverse-on-surface', 'shadow-[2px_2px_0px_#757575]');
+          b.classList.add('bg-surface-container-high', 'text-on-surface', 'shadow-[2px_2px_0px_#000000]');
+        });
+
+        // Set active button
+        button.classList.add('bg-inverse-surface', 'text-inverse-on-surface', 'shadow-[2px_2px_0px_#757575]');
+        button.classList.remove('bg-surface-container-high', 'text-on-surface', 'shadow-[2px_2px_0px_#000000]');
+
+        const filterValue = button.getAttribute('data-filter');
+
+        spotCards.forEach(card => {
+          const cardCat = card.getAttribute('data-category');
+          if (filterValue === 'all' || cardCat === filterValue) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/95 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.6)]"><div class="flex items-center justify-between h-20 px-space-sm"><a aria-current="page" class="flex-1 h-12 flex flex-col items-center justify-center gap-0.5 transition-transform active:translate-x-0.5 active:translate-y-0.5 bg-inverse-surface text-inverse-on-surface shadow-[2px_2px_0px_#e5e2e1]" href="top10.html"><span class="material-symbols-outlined text-[22px]">format_list_numbered</span><span class="font-label-sm text-label-sm uppercase truncate">TOP 10</span></a><a class="flex-1 h-12 flex flex-col items-center justify-center gap-0.5 text-on-surface-variant transition-transform active:translate-x-0.5 active:translate-y-0.5 hover:text-on-surface" href="index.html"><span class="material-symbols-outlined text-[22px]">map</span><span class="font-label-sm text-label-sm uppercase truncate">MAP</span></a><a class="flex-1 h-12 flex flex-col items-center justify-center gap-0.5 text-on-surface-variant transition-transform active:translate-x-0.5 active:translate-y-0.5 hover:text-on-surface" href="saved.html"><span class="material-symbols-outlined text-[22px]">bookmark</span><span class="font-label-sm text-label-sm uppercase truncate">SAVED</span></a><a class="flex-1 h-12 flex flex-col items-center justify-center gap-0.5 text-on-surface-variant transition-transform active:translate-x-0.5 active:translate-y-0.5 hover:text-on-surface" href="notes.html"><span class="material-symbols-outlined text-[22px]">edit_note</span><span class="font-label-sm text-label-sm uppercase truncate">NOTES</span></a></div></nav><script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // Wire up save buttons with localStorage
+    const saveButtons = document.querySelectorAll('.save-btn');
+    saveButtons.forEach((btn, index) => {
+      const stallId = index + 1;
+      
+      function refreshBtn() {
+        const saved = isSpotSaved(stallId);
+        const icon = btn.querySelector('span');
+        if (saved) {
+          btn.classList.add('bg-inverse-surface', 'text-inverse-on-surface');
+          btn.classList.remove('bg-surface-container-high', 'text-on-surface');
+          if (icon) icon.textContent = 'bookmark';
+        } else {
+          btn.classList.remove('bg-inverse-surface', 'text-inverse-on-surface');
+          btn.classList.add('bg-surface-container-high', 'text-on-surface');
+          if (icon) icon.textContent = 'bookmark_border';
+        }
+      }
+      
+      refreshBtn();
+      
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleSpotSave(stallId);
+        refreshBtn();
+      });
+    });
+
+    // Make cards / titles link to detail.html?id=X
+    const headings = document.querySelectorAll('main h2');
+    headings.forEach((h2, idx) => {
+      const stallId = idx + 1;
+      if (!h2.querySelector('a')) {
+        const text = h2.textContent;
+        h2.innerHTML = `<a href="detail.html?id=${stallId}" class="hover:underline flex items-center justify-between">${text} <span class="text-xs font-normal font-label-sm bg-inverse-surface text-inverse-on-surface px-1.5 py-0.5 ml-2">DOSSIER →</span></a>`;
+      }
+    });
+  });
+</script>
+
+</body></html>

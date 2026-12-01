@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#131313" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "tertiary": "#c7c6c6", "on-background": "#e5e2e1", "surface-container-low": "#1c1b1b", "tertiary-fixed": "#e3e2e2", "on-surface": "#e5e2e1", "on-primary-container": "#757575", "on-secondary-container": "#b4b5b5", "surface": "#131313", "on-primary-fixed": "#1b1b1b", "on-tertiary-fixed": "#1b1c1c", "surface-container-high": "#2a2a2a", "secondary-fixed": "#e2e2e2", "primary-container": "#000000", "secondary-fixed-dim": "#c6c6c7", "on-error": "#690005", "surface-container": "#201f1f", "primary": "#c6c6c6", "primary-fixed": "#e2e2e2", "secondary-container": "#454747", "inverse-surface": "#e5e2e1", "outline-variant": "#4c4546", "on-error-container": "#ffdad6", "outline": "#988e90", "inverse-primary": "#5e5e5e", "background": "#131313", "surface-bright": "#393939", "on-primary-fixed-variant": "#474747", "surface-variant": "#353534", "on-secondary-fixed-variant": "#454747", "error": "#ffb4ab", "on-secondary": "#2f3131", "tertiary-container": "#000000", "on-tertiary": "#303031", "on-tertiary-container": "#757575", "surface-tint": "#c6c6c6", "surface-container-lowest": "#0e0e0e", "primary-fixed-dim": "#c6c6c6", "error-container": "#93000a", "on-primary": "#303030", "surface-dim": "#131313", "surface-container-highest": "#353534", "tertiary-fixed-dim": "#c7c6c6", "secondary": "#c6c6c7", "on-surface-variant": "#cfc4c5", "on-secondary-fixed": "#1a1c1c", "on-tertiary-fixed-variant": "#464747", "inverse-on-surface": "#313030" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-xl": "2.5rem", "gutter-desktop": "1.5rem", "space-lg": "1.5rem", "margin": "1rem", "gutter": "1rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "space-md": "1rem", "margin-desktop": "2rem" }, "fontFamily": { "label-sm": ["Space Mono"], "body-sm": ["Space Mono"], "headline-md": ["Anton"], "label-lg": ["Space Mono"], "headline-lg": ["Anton"], "label-md": ["Space Mono"], "title-md": ["Space Mono"], "headline-sm": ["Anton"], "headline-lg-mobile": ["Anton"], "display-xl": ["Anton"], "display-xl-mobile": ["Anton"], "body-md": ["Space Mono"], "body-lg": ["Space Mono"] }, "fontSize": { "label-sm": ["9px", { "lineHeight": "12px", "letterSpacing": "0.1em", "fontWeight": "700" }], "body-sm": ["11px", { "lineHeight": "16px", "fontWeight": "400" }], "headline-md": ["28px", { "lineHeight": "32px", "letterSpacing": "0.01em", "fontWeight": "400" }], "label-lg": ["13px", { "lineHeight": "16px", "letterSpacing": "0.06em", "fontWeight": "700" }], "headline-lg": ["40px", { "lineHeight": "44px", "letterSpacing": "0.02em", "fontWeight": "400" }], "label-md": ["11px", { "lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "700" }], "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0.02em", "fontWeight": "700" }], "headline-sm": ["22px", { "lineHeight": "26px", "letterSpacing": "0.01em", "fontWeight": "400" }], "headline-lg-mobile": ["32px", { "lineHeight": "36px", "letterSpacing": "0.02em", "fontWeight": "400" }], "display-xl": ["64px", { "lineHeight": "64px", "letterSpacing": "0.02em", "fontWeight": "400" }], "display-xl-mobile": ["48px", { "lineHeight": "48px", "letterSpacing": "0.02em", "fontWeight": "400" }], "body-md": ["13px", { "lineHeight": "20px", "fontWeight": "400" }], "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "400" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="./stalls.js"></script>
+<style>
+  .leaflet-container { background: #0e0e0e !important; }
+  .custom-brutalist-pin {
+    background: transparent;
+    border: none;
+  }
+  .pin-inner {
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+  .pin-inner:hover, .pin-inner.active {
+    transform: scale(1.15) translateY(-4px);
+  }
+  .pin-badge {
+    background: #e5e2e1;
+    color: #131313;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 1px 4px;
+    letter-spacing: 0.05em;
+    box-shadow: 2px 2px 0px #000;
+    white-space: nowrap;
+    display: inline-block;
+  }
+  .pin-box {
+    width: 32px;
+    height: 32px;
+    background: #131313;
+    color: #e5e2e1;
+    border: 2px solid #e5e2e1;
+    box-shadow: 3px 3px 0px #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Anton', sans-serif;
+    font-size: 15px;
+    margin: 1px auto 0;
+  }
+  .pin-inner.active .pin-box {
+    background: #e5e2e1;
+    color: #131313;
+    border-color: #e5e2e1;
+    box-shadow: 3px 3px 0px #757575;
+  }
+  .pin-arrow {
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 6px solid #e5e2e1;
+    margin: 0 auto;
+  }
+</style>
+
+</head><body class="bg-surface text-on-surface font-body-md text-body-md min-h-screen flex flex-col antialiased selection:bg-inverse-surface selection:text-inverse-on-surface"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.5)]"><div class="h-20 px-gutter flex flex-col justify-center gap-space-xs"><div class="flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><span class="font-headline-sm text-headline-sm uppercase tracking-tight text-on-surface truncate">Interactive Map</span><span class="font-label-sm text-label-sm uppercase bg-inverse-surface text-inverse-on-surface px-space-xs py-0.5 tracking-wider -rotate-1 shrink-0">TOKYO EDITION</span></div><div class="flex items-center gap-space-sm shrink-0"><button aria-label="Switch City" class="w-11 h-11 flex items-center justify-center bg-surface-container-high text-on-surface active:translate-x-0.5 active:translate-y-0.5 transition-transform"><span class="material-symbols-outlined text-[20px]">tune</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div><div class="flex items-center gap-space-sm overflow-x-auto no-scrollbar py-0.5"><button class="h-6 px-space-sm bg-surface-bright text-on-surface font-label-sm text-label-sm uppercase tracking-wider shrink-0 flex items-center gap-1 active:bg-inverse-surface active:text-inverse-on-surface"><span class="material-symbols-outlined text-[13px]">layers</span>ALL ZONES</button><button class="h-6 px-space-sm bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider shrink-0 flex items-center gap-1"><span class="material-symbols-outlined text-[13px]">local_fire_department</span>LATE NIGHT</button><button class="h-6 px-space-sm bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider shrink-0 flex items-center gap-1"><span class="material-symbols-outlined text-[13px]">local_bar</span>IZAKAYA / YATAI</button></div></div></header><main class="flex flex-col relative w-full pt-20 pb-24 bg-surface min-h-screen"><div class="flex flex-col w-full relative">
+<!-- Interactive Map Canvas Container -->
+<div class="relative w-full h-[580px] bg-primary-container overflow-hidden select-none">
+<!-- Leaflet Real Tile Map Layer -->
+<div id="real-map" class="absolute inset-0 w-full h-full z-0"></div>
+<!-- Halftone / Dot-Matrix Tactical Grid Substrate -->
+<div class="absolute inset-0 opacity-25" style="background-image: radial-gradient(#e5e2e1 1.2px, transparent 1.2px); background-size: 16px 16px;"></div>
+<!-- Map Recenter / HUD Controls -->
+<div class="absolute bottom-4 right-4 z-20 flex flex-col gap-2">
+<button aria-label="Locate me" class="w-10 h-10 bg-surface-container-high text-on-surface flex items-center justify-center shadow-[3px_3px_0px_#e5e2e1] active:translate-x-0.5 active:translate-y-0.5">
+<span class="material-symbols-outlined text-[20px]">my_location</span>
+</button>
+<button aria-label="Zoom in" class="w-10 h-10 bg-surface-container-high text-on-surface flex items-center justify-center shadow-[3px_3px_0px_#e5e2e1] active:translate-x-0.5 active:translate-y-0.5">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+<button aria-label="Zoom out" class="w-10 h-10 bg-surface-container-high text-on-surface flex items-center justify-center shadow-[3px_3px_0px_#e5e2e1] active:translate-x-0.5 active:translate-y-0.5">
+<span class="material-symbols-outlined text-[20px]">remove</span>
+</button>
+</div>
+<!-- Street Name Watermark Sticker -->
+<div class="absolute bottom-4 left-4 z-10 pointer-events-none">
+<div class="bg-primary-container px-2 py-1 font-label-sm text-label-sm uppercase tracking-widest text-on-primary-container shadow-[2px_2px_0px_#353534]">
+        GRID SECTOR // NONBEI YOKOCHO
+      </div>
+</div>
+</div>
+<!-- Bottom Drawer Area: Selected Focused Stall Card & Horizontal Carousel -->
+<div class="w-full bg-surface px-margin pt-space-md pb-space-lg flex flex-col gap-space-md shadow-[0_-6px_20px_rgba(0,0,0,0.8)]">
+<!-- Primary Detail Spotlight Card (#01 OG SMOKE YAKITORI) -->
+<div class="w-full bg-surface-container-low p-space-md shadow-[4px_4px_0px_#e5e2e1] flex flex-col gap-space-sm relative" id="spotlight-card">
+<!-- Top Meta Badge & Price Tier -->
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="bg-inverse-surface text-inverse-on-surface font-headline-sm text-headline-sm px-2 py-0.5 leading-none" id="spotlight-num">#01</span>
+<span class="bg-surface-bright text-on-surface font-label-sm text-label-sm px-2 py-1 uppercase tracking-wider flex items-center gap-1" id="spotlight-status">
+<span class="w-1.5 h-1.5 bg-error animate-pulse"></span>
+            OPEN NOW • 120M AWAY
+          </span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider" id="spotlight-hours">UNTIL 4:30 AM</span>
+</div>
+<!-- Main Stall Name and Sub-district -->
+<div class="flex items-start justify-between gap-space-sm mt-1">
+<div class="min-w-0">
+<h2 class="font-headline-md text-headline-md uppercase tracking-tight text-on-surface leading-none truncate" id="spotlight-title">
+            OG SMOKE YAKITORI
+          </h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1" id="spotlight-district">
+            Chome-1 Omoide Alley, Stall #4 • Binchotan Charcoal
+          </p>
+</div>
+<!-- Mini Food Photo Thumbnail -->
+<div class="w-16 h-16 shrink-0 bg-surface-container-highest overflow-hidden shadow-[2px_2px_0px_#e5e2e1]">
+<img class="w-full h-full object-cover grayscale contrast-125" data-alt="Close up monochrome high contrast macro shot of grilled tare yakitori chicken skewers with sizzling charcoal embers and smoke in a gritty Tokyo back-alley night stall" id="spotlight-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA33kCu7UsDGZaJdW9RhK_pR88nju_6n1U6qPytGiUsTeuU8Td-hG1uL___ydaGM3yF2vkI1c_fnSZUYbDt7dUyT58quwgqR30Yqsh1IHwSUUIu8v__88w7lM6weR7vlmYdmKGqjAhixCrtCoJbT3jFgjoAnTlnpCJNh8m5vePHODycMXbg6KbSRRJ1WUKgkhyptrSO5ogCfyTBcd-hA0lr6vg7um-mw1JPdo-46rh4"/>
+</div>
+</div>
+<!-- What to Order Callout Box -->
+<div class="bg-surface-container p-2.5 flex items-center justify-between gap-2 shadow-[2px_2px_0px_#4c4546]">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-[18px] text-tertiary-fixed shrink-0">restaurant</span>
+<div class="min-w-0">
+<span class="font-label-sm text-[9px] uppercase tracking-wider text-on-surface-variant block">MUST ORDER</span>
+<span class="font-title-md text-body-md text-on-surface font-bold truncate block" id="spotlight-must-order">Tare Glazed Skewers ($3.50)</span>
+</div>
+</div>
+<div class="shrink-0 font-label-sm text-label-sm bg-inverse-surface text-inverse-on-surface px-1.5 py-0.5 font-bold">
+          TOP PICK
+        </div>
+</div>
+<!-- Action Button Row -->
+<div class="grid grid-cols-2 gap-space-sm mt-1">
+<button class="h-11 bg-inverse-surface text-inverse-on-surface font-headline-sm text-headline-sm uppercase tracking-wide flex items-center justify-center gap-1.5 shadow-[3px_3px_0px_#757575] active:translate-x-0.5 active:translate-y-0.5 transition-transform">
+<span class="material-symbols-outlined text-[18px]">directions_walk</span>
+<span>DIRECTIONS</span>
+</button>
+<button class="h-11 bg-surface-container-high text-on-surface font-headline-sm text-headline-sm uppercase tracking-wide flex items-center justify-center gap-1.5 shadow-[3px_3px_0px_#e5e2e1] active:translate-x-0.5 active:translate-y-0.5 transition-transform" id="btn-save-spot" onclick="toggleSaveSpot()">
+<span class="material-symbols-outlined text-[18px]" id="save-icon">bookmark_add</span>
+<span id="save-text">SAVE SPOT</span>
+</button>
+<a href="detail.html" class="col-span-2 h-11 bg-surface-bright text-on-surface border border-outline-variant font-headline-sm text-headline-sm uppercase tracking-wide flex items-center justify-center gap-2 shadow-[3px_3px_0px_#e5e2e1] hover:bg-inverse-surface hover:text-inverse-on-surface active:translate-x-0.5 active:translate-y-0.5 transition-all text-center">
+<span class="material-symbols-outlined text-[18px]">menu_book</span>
+<span>EXPLORE FULL STALL DOSSIER & MENU →</span>
+</a>
+</div>
+</div>
+<!-- Nearby Spots Feed Header -->
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-on-surface">radar</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface">PINS IN RADAR SWEEP (10 TOTAL)</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">SWIPE →</span>
+</div>
+<!-- Horizontal Snap Carousel for Next Spots -->
+<div id="spots-carousel" class="flex items-stretch gap-space-sm overflow-x-auto no-scrollbar pb-1 -mx-margin px-margin snap-x snap-mandatory">
+  <!-- Populated dynamically by stalls.js -->
+</div>
+<!-- Retro Status Bar Ticker -->
+<div class="w-full bg-surface-container-lowest p-2 flex items-center justify-between gap-space-xs font-label-sm text-[9px] text-tertiary tracking-widest uppercase">
+<span class="flex items-center gap-1">
+<span class="w-1.5 h-1.5 bg-inverse-surface"></span>
+        GPS LOCK: 35.6595° N, 139.7004° E
+      </span>
+<span>UPDATED 2M AGO</span>
+</div>
+</div>
+</div>
+<script>
+  let map, userMarker, radarCircle;
+  let markers = {};
+  let currentActiveId = 1;
+  let currentRadiusMeters = 800;
+  let filterLateNightOnly = false;
+  let activeCategory = 'ALL';
+
+  // Initialize Leaflet Map
+  function initMap() {
+    const center = [35.6762, 139.6993]; // Tokyo Shibuya/Shinjuku area
+    map = L.map('real-map', {
+      zoomControl: false,
+      attributionControl: false
+    }).setView(center, 14);
+
+    // Dark Matter CartoDB tiles
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+      subdomains: 'abcd',
+      maxZoom: 19
+    }).addTo(map);
+
+    // User Location Pulse Beacon
+    const userCenter = [35.6762, 139.6993];
+    radarCircle = L.circle(userCenter, {
+      radius: currentRadiusMeters,
+      color: '#e5e2e1',
+      weight: 1.5,
+      dashArray: '4, 8',
+      fillColor: '#c6c6c6',
+      fillOpacity: 0.08
+    }).addTo(map);
+
+    const userIcon = L.divIcon({
+      className: 'custom-user-beacon',
+      html: '<div style="width:16px;height:16px;background:#e5e2e1;border:2px solid #000;box-shadow:2px 2px 0px #000;margin:-8px 0 0 -8px;"></div>'
+    });
+    userMarker = L.marker(userCenter, { icon: userIcon }).addTo(map);
+
+    // Plot all stalls
+    renderStallsOnMap();
+    renderCarousel();
+    selectSpot(1);
+  }
+
+  function renderStallsOnMap() {
+    // Clear existing
+    Object.values(markers).forEach(m => map.removeLayer(m));
+    markers = {};
+
+    STALLS_DATA.forEach(stall => {
+      // Filters
+      if (filterLateNightOnly && !stall.isLateNight) return;
+      if (currentRadiusMeters < 3000 && stall.distanceMeters > currentRadiusMeters) return;
+
+      const pinIcon = L.divIcon({
+        className: 'custom-brutalist-pin',
+        iconSize: [44, 52],
+        iconAnchor: [22, 52],
+        html: `
+          <div class="pin-inner ${stall.id === currentActiveId ? 'active' : ''}" id="map-pin-${stall.id}" onclick="selectSpot(${stall.id})">
+            <span class="pin-badge">${stall.num}</span>
+            <div class="pin-box">${stall.id < 10 ? '0' + stall.id : stall.id}</div>
+            <div class="pin-arrow"></div>
+          </div>
+        `
+      });
+
+      const m = L.marker(stall.coords, { icon: pinIcon }).addTo(map);
+      markers[stall.id] = m;
+    });
+  }
+
+  function renderCarousel() {
+    const container = document.getElementById('spots-carousel');
+    if (!container) return;
+
+    container.innerHTML = STALLS_DATA.map(stall => {
+      const isSelected = stall.id === currentActiveId;
+      const bg = isSelected ? 'bg-inverse-surface text-inverse-on-surface shadow-[3px_3px_0px_#757575]' : 'bg-surface-container-high text-on-surface shadow-[3px_3px_0px_#e5e2e1]';
+      const numBadge = isSelected ? 'bg-surface text-on-surface' : 'bg-surface-bright text-on-surface';
+      const subText = isSelected ? 'text-inverse-on-surface/80' : 'text-on-surface-variant';
+      
+      return `
+        <div class="w-64 shrink-0 snap-start ${bg} p-space-sm cursor-pointer flex flex-col justify-between group active:translate-x-0.5 active:translate-y-0.5" onclick="selectSpot(${stall.id})">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-headline-sm text-[16px] ${numBadge} px-1.5 py-0.5 leading-none">${stall.num}</span>
+              <span class="font-label-sm text-[9px] uppercase tracking-wider text-on-surface-variant">${stall.distance} AWAY</span>
+            </div>
+            <h3 class="font-title-md text-title-md uppercase truncate font-bold">${stall.name}</h3>
+            <p class="font-body-sm text-body-sm ${subText} line-clamp-1 mt-0.5">${stall.mustOrder}</p>
+          </div>
+          <div class="mt-3 pt-2 flex items-center justify-between font-label-sm text-label-sm border-t border-outline-variant/30">
+            <span>${stall.mustOrderPrice}</span>
+            <span class="font-bold underline">${isSelected ? 'LOCATED' : 'VIEW PIN'}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function selectSpot(id) {
+    currentActiveId = id;
+    const spot = STALLS_DATA.find(s => s.id === id);
+    if (!spot) return;
+
+    // Pan map smoothly to spot
+    if (map) {
+      map.panTo(spot.coords, { animate: true, duration: 0.6 });
+    }
+
+    // Update markers visual
+    document.querySelectorAll('.pin-inner').forEach(el => el.classList.remove('active'));
+    const activePin = document.getElementById('map-pin-' + id);
+    if (activePin) activePin.classList.add('active');
+
+    // Update Spotlight Card
+    document.getElementById('spotlight-num').textContent = spot.num;
+    document.getElementById('spotlight-title').textContent = spot.name;
+    document.getElementById('spotlight-district').textContent = spot.district;
+    document.getElementById('spotlight-status').innerHTML = `<span class="w-1.5 h-1.5 bg-error animate-pulse"></span> ${spot.status} • ${spot.distance} AWAY`;
+    document.getElementById('spotlight-hours').textContent = spot.hours;
+    document.getElementById('spotlight-must-order').textContent = `${spot.mustOrder} (${spot.mustOrderPrice})`;
+
+    const img = document.getElementById('spotlight-img');
+    if (img) {
+      img.src = spot.image;
+      img.alt = spot.name;
+    }
+
+    // Update Links
+    const dossierLink = document.getElementById('btn-dossier-link');
+    if (dossierLink) {
+      dossierLink.href = 'detail.html?id=' + spot.id;
+    }
+
+    const dirBtn = document.getElementById('btn-directions');
+    if (dirBtn) {
+      dirBtn.onclick = () => {
+        window.open(`https://www.google.com/maps/dir/?api=1&destination=${spot.coords[0]},${spot.coords[1]}`, '_blank');
+      };
+    }
+
+    // Update Save Button State
+    updateSaveButtonState(spot.id);
+
+    // Refresh carousel active highlight
+    renderCarousel();
+  }
+
+  function updateSaveButtonState(id) {
+    const isSaved = isSpotSaved(id);
+    const saveIcon = document.getElementById('save-icon');
+    const saveText = document.getElementById('save-text');
+    const saveBtn = document.getElementById('btn-save-spot');
+    if (!saveBtn) return;
+
+    if (isSaved) {
+      saveIcon.textContent = 'bookmark_added';
+      saveText.textContent = 'SAVED!';
+      saveBtn.classList.remove('bg-surface-container-high', 'text-on-surface');
+      saveBtn.classList.add('bg-inverse-surface', 'text-inverse-on-surface');
+    } else {
+      saveIcon.textContent = 'bookmark_add';
+      saveText.textContent = 'SAVE SPOT';
+      saveBtn.classList.remove('bg-inverse-surface', 'text-inverse-on-surface');
+      saveBtn.classList.add('bg-surface-container-high', 'text-on-surface');
+    }
+  }
+
+  function toggleSaveSpot() {
+    toggleSpotSave(currentActiveId);
+    updateSaveButtonState(currentActiveId);
+  }
+
+  function setRadius(label, coverage) {
+    const el = document.getElementById('radius-val');
+    if (el) el.textContent = label;
+
+    if (label === '300M') currentRadiusMeters = 300;
+    else if (label === '800M') currentRadiusMeters = 800;
+    else if (label === '1.5KM') currentRadiusMeters = 1500;
+    else currentRadiusMeters = 5000;
+
+    if (radarCircle) {
+      radarCircle.setRadius(currentRadiusMeters);
+      map.fitBounds(radarCircle.getBounds(), { padding: [40, 40], animate: true });
+    }
+    renderStallsOnMap();
+  }
+
+  // Hook toolbar filters
+  document.addEventListener('DOMContentLoaded', () => {
+    initMap();
+
+    // Hook directions button if not already tagged with id
+    const buttons = document.querySelectorAll('main button');
+    buttons.forEach(b => {
+      if (b.textContent.includes('DIRECTIONS')) {
+        b.id = 'btn-directions';
+      }
+    });
+
+    const links = document.querySelectorAll('main a');
+    links.forEach(l => {
+      if (l.getAttribute('href') && l.getAttribute('href').includes('detail.html')) {
+        l.id = 'btn-dossier-link';
+      }
+    });
+
+    const lateNightFilter = document.getElementById('filter-late-night');
+    if (lateNightFilter) {
+      lateNightFilter.addEventListener('click', () => {
+        filterLateNightOnly = !filterLateNightOnly;
+        if (filterLateNightOnly) {
+          lateNightFilter.classList.remove('bg-surface', 'text-on-surface');
+          lateNightFilter.classList.add('bg-inverse-surface', 'text-inverse-on-surface');
+        } else {
+          lateNightFilter.classList.remove('bg-inverse-surface', 'text-inverse-on-surface');
+          lateNightFilter.classList.add('bg-surface', 'text-on-surface');
+        }
+        renderStallsOnMap();
+      });
+    }
+
+    // Locate Me / Zoom buttons
+    const locateBtn = document.querySelector('button[aria-label="Locate me"]');
+    if (locateBtn) {
+      locateBtn.addEventListener('click', () => {
+        if (map && userMarker) {
+          map.setView(userMarker.getLatLng(), 15, { animate: true });
+        }
+      });
+    }
+
+    const zoomInBtn = document.querySelector('button[aria-label="Zoom in"]');
+    if (zoomInBtn) zoomInBtn.addEventListener('click', () => map && map.zoomIn());
+
+    const zoomOutBtn = document.querySelector('button[aria-label="Zoom out"]');
+    if (zoomOutBtn) zoomOutBtn.addEventListener('click', () => map && map.zoomOut());
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+video/
+video_tmp/
+voice_tmp/
+__pycache__/
+.github/
+.DS_Store
+*.log
+.env
+.env.local
